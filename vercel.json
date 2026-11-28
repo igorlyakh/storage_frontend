@@ -6,7 +6,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://storage-backend-mauve.vercel.app/:path*"
+      "destination": "https://storage-backend-mauve.vercel.app/api/:path*"
     },
     {
       "source": "/uploads/:path*",
