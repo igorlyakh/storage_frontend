@@ -87,7 +87,7 @@ export const api = createApi({
     }),
     sendOrder: builder.mutation({
       query: data => ({ url: '/orders/send', method: 'PATCH', body: data }),
-      invalidatesTags: ['Orders'],
+      invalidatesTags: ['Orders', 'Products'],
     }),
     completeOrder: builder.mutation({
       query: orderId => ({ url: '/orders/complete', method: 'PATCH', body: { orderId } }),
@@ -363,7 +363,11 @@ export const api = createApi({
       providesTags: ['Products'],
     }),
     updateLanguage: builder.mutation({
-      query: language => ({ url: '/auth/me/language', method: 'PATCH', body: { language } }),
+      query: language => ({
+        url: '/auth/me/language',
+        method: 'PATCH',
+        body: { language },
+      }),
     }),
     getAllWarehouses: builder.query({
       query: () => '/warehouses',
